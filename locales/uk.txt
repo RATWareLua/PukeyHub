@@ -466,7 +466,7 @@ when.see_painting3 = Оглянути третю картину, у барі
 
 # What is left to do after automatic travel
 then.bar_mirror = Підійдіть до дзеркала на стіні бару.
-then.restroom_mirror = Підійдіть до дзеркала в туалеті.
+then.restroom_mirror = Підійдіть до дзеркала в туалеті. Якщо у вас були всі три душі, третя знову продається.
 then.back_door = Підійдіть до дверей дальньої кімнати.
 then.room_painting = Увійдіть до кімнати. Після ночі ви прокинетеся всередині: огляньте картину.
 then.restroom_painting = Огляньте картину в туалеті.

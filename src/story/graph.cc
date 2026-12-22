@@ -257,7 +257,7 @@ constexpr Node kNodes[] = {
     {"ending5", "node.ending5", kBadEnding, 2, 1, "node.ending5.about", "node.ending5.how", kEnding5Conditions,
      ending<5>, "CS_EVENT_END05", {.kind = Spot::kSearchAfterLoss, .script = "CS_EVENT_END05_00"}, 5},
     {"cursed", "node.cursed", kEvent, 2, 2, "node.cursed.about", "node.cursed.how", kCursedConditions,
-     cursed, "", {.kind = Spot::kSearchAfterLoss, .then = "then.restroom_mirror"}},
+     cursed, "", {.kind = Spot::kSearchAfterLoss, .without_souls = kLastCursedSoul, .then = "then.restroom_mirror"}},
     {"ending6", "node.ending6", kBadEnding, 1, 5, "node.ending6.about", "node.ending6.how",
      kEnding6Conditions, ending<6>, "CS_EVENT_END06", {.kind = Spot::kSearchAfterWin, .script = "CS_EVENT_END06_00"}, 6},
 

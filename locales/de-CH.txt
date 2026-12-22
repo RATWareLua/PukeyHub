@@ -466,7 +466,7 @@ when.see_painting3 = Das dritte Gemälde ansehen, in der Bar
 
 # What is left to do after automatic travel
 then.bar_mirror = Geh zum Spiegel an der Wand der Bar.
-then.restroom_mirror = Geh zum Spiegel in der Toilette.
+then.restroom_mirror = Geh zum Spiegel in der Toilette. Hattest du alle drei Seelen, steht die dritte wieder zum Verkauf.
 then.back_door = Geh zur Tür des hinteren Zimmers.
 then.room_painting = Betritt das Zimmer. Nach der Nacht wachst du darin auf: Sieh dir das Gemälde an.
 then.restroom_painting = Sieh dir das Gemälde in der Toilette an.

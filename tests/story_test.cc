@@ -140,6 +140,17 @@ void door_checkpoints_carry_the_right_souls() {
   CHECK(find_node("cursed")->checkpoint.kind == pukey::game::Checkpoint::Kind::kSearchAfterLoss);
 }
 
+// The game does not sell a soul twice. A trip to a mirror takes the soul back, otherwise the mirror would be empty.
+void trips_to_a_mirror_find_a_soul_there() {
+  const std::pair<std::string_view, std::string_view> kMirrors[] = {
+      {"silver", "SOULS_SPECIAL_SILVER01"}, {"gold", "SOULS_SPECIAL_GOLD01"}, {"cursed", "SOULS_UNIQUE_ICE03"}};
+  for (const auto& [node, soul] : kMirrors) {
+    const auto& checkpoint = find_node(node)->checkpoint;
+    CHECK(pukey::game::contains(checkpoint.without_souls, soul));
+    CHECK(!checkpoint.then.empty());
+  }
+}
+
 void third_painting_works_once() {
   State s = saved_game();
   s.paintings = {"FamRoomPainting", "ToiletPainting"};
@@ -218,6 +229,7 @@ void test_story() {
   door_depends_on_all_three_souls();
   game_over_needs_an_empty_counter();
   door_checkpoints_carry_the_right_souls();
+  trips_to_a_mirror_find_a_soul_there();
   third_painting_works_once();
   current_node_prefers_running_script();
   femme_in_her_room_changes_the_place();

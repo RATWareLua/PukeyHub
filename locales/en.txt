@@ -466,7 +466,7 @@ when.see_painting3 = Look at the third painting, in the bar
 
 # What is left to do after automatic travel
 then.bar_mirror = Go to the mirror on the wall of the bar.
-then.restroom_mirror = Go to the mirror in the restroom.
+then.restroom_mirror = Go to the mirror in the restroom. If you had all three souls, the third is for sale again.
 then.back_door = Go to the door of the back room.
 then.room_painting = Enter the room. After the night you wake up inside: look at the painting.
 then.restroom_painting = Look at the painting in the restroom.
