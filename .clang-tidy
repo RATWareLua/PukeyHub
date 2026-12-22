@@ -1,0 +1,88 @@
+# .clang-tidy: a starting set for new C/C++ code (clang-tidy 18+).
+# misc-no-recursion is an error: recursion is forbidden in this project.
+# The modernize-* checks turn themselves off if the target standard does not
+# support them (modernize-use-std-print, for instance, needs C++23).
+#
+# Automatic fixes, one check at a time:
+#   clang-tidy -p build --checks='-*,modernize-use-nullptr' --fix file.cc
+#
+# Off on purpose: insecureAPI.DeprecatedOrUnsafeBufferHandling (suggests
+# memcpy_s from Annex K, which glibc/musl lack), performance-enum-size (noise),
+# readability-magic-numbers/identifier-length (noise on legacy code).
+Checks: >
+  -*,
+  bugprone-*,
+  -bugprone-easily-swappable-parameters,
+  -bugprone-exception-escape,
+  cert-err33-c,
+  cert-err34-c,
+  cert-flp30-c,
+  cert-msc30-c,
+  cert-msc50-cpp,
+  clang-analyzer-*,
+  -clang-analyzer-security.insecureAPI.DeprecatedOrUnsafeBufferHandling,
+  concurrency-*,
+  cppcoreguidelines-init-variables,
+  cppcoreguidelines-missing-std-forward,
+  cppcoreguidelines-no-malloc,
+  cppcoreguidelines-owning-memory,
+  cppcoreguidelines-prefer-member-initializer,
+  cppcoreguidelines-pro-type-cstyle-cast,
+  cppcoreguidelines-pro-type-member-init,
+  cppcoreguidelines-rvalue-reference-param-not-moved,
+  cppcoreguidelines-slicing,
+  cppcoreguidelines-special-member-functions,
+  cppcoreguidelines-virtual-class-destructor,
+  misc-*,
+  -misc-non-private-member-variables-in-classes,
+  -misc-include-cleaner,
+  modernize-*,
+  -modernize-use-trailing-return-type,
+  -modernize-avoid-c-arrays,
+  performance-*,
+  -performance-enum-size,
+  portability-*,
+  readability-*,
+  -readability-identifier-length,
+  -readability-magic-numbers,
+  -readability-function-cognitive-complexity,
+  -readability-uppercase-literal-suffix,
+  -readability-avoid-unconditional-preprocessor-if
+
+# Errors: what is almost always a bug, and the project rules (recursion, endless loops).
+WarningsAsErrors: >
+  misc-no-recursion,
+  bugprone-infinite-loop,
+  bugprone-use-after-move,
+  bugprone-dangling-handle,
+  bugprone-undefined-memory-manipulation,
+  bugprone-sizeof-expression,
+  clang-analyzer-core.*,
+  clang-analyzer-unix.Malloc,
+  cert-err33-c
+
+HeaderFilterRegex: '^(src|include)/'
+FormatStyle: file
+
+CheckOptions:
+  # Naming convention of the project.
+  readability-identifier-naming.NamespaceCase: lower_case
+  readability-identifier-naming.ClassCase: CamelCase
+  readability-identifier-naming.StructCase: CamelCase
+  readability-identifier-naming.EnumCase: CamelCase
+  readability-identifier-naming.EnumConstantCase: CamelCase
+  readability-identifier-naming.EnumConstantPrefix: k
+  readability-identifier-naming.ConstexprVariableCase: CamelCase
+  readability-identifier-naming.ConstexprVariablePrefix: k
+  readability-identifier-naming.PrivateMemberSuffix: _
+  readability-identifier-naming.ProtectedMemberSuffix: _
+  readability-identifier-naming.VariableCase: lower_case
+  readability-identifier-naming.ParameterCase: lower_case
+  readability-identifier-naming.MacroDefinitionCase: UPPER_CASE
+  readability-function-size.LineThreshold: 80
+  readability-function-size.ParameterThreshold: 5
+  readability-function-size.NestingThreshold: 4
+  readability-implicit-bool-conversion.AllowPointerConditions: true
+  readability-braces-around-statements.ShortStatementLines: 2
+  performance-unnecessary-value-param.AllowedTypes: 'span$;string_view$'
+  bugprone-unused-return-value.CheckedReturnTypes: '^::std::error_code$;^::std::expected$'
